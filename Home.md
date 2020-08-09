@@ -18,37 +18,24 @@ easy-quant是一个轻量级数字货币量化框架，目的是简化开发人�
 
 <p align="center">
   <a href="https://github.com/shaojintian/Best_README_template/">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
+    <img src="logo.png" alt="Logo" width="80" height="80">
   </a>
 
   <h3 align="center">easy-quant</h3>
   <p align="center">
    轻量级数字货币量化框架
-    <br />
-    <a href="https://github.com/shaojintian/Best_README_template"><strong>探索本项目的文档 »</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/shaojintian/Best_README_template">查看Demo</a>
-    ·
-    <a href="https://github.com/shaojintian/Best_README_template/issues">报告Bug</a>
-    ·
-    <a href="https://github.com/shaojintian/Best_README_template/issues">提出新特性</a>
   </p>
-
 </p>
-
-
- 本篇README.md面向开发者
  
 ## 目录
 
 - [上手指南](#上手指南)
   - [开发前的配置要求](#开发前的配置要求)
-  - [安装步骤](#安装步骤)
 - [文件目录说明](#文件目录说明)
-- [开发的架构](#开发的架构)
-- [部署](#部署)
-- [使用到的框架](#使用到的框架)
+- [模块说明](#模块说明)
+- [demo使用](#demo使用)
+- [框架原理](#框架原理)
+- [配置文件说明](#配置文件说明)
 - [贡献者](#贡献者)
   - [如何参与开源项目](#如何参与开源项目)
 - [版本控制](#版本控制)
@@ -57,68 +44,198 @@ easy-quant是一个轻量级数字货币量化框架，目的是简化开发人�
 
 ### 上手指南
 
-请将所有链接中的“shaojintian/Best_README_template”改为“your_github_name/your_repository”
-
-
-
 ###### 开发前的配置要求
 
-1. xxxxx x.x.x
-2. xxxxx x.x.x
+1. 开发工具：IntelliJ IDEA
+2. JDK1.8
 
-###### **安装步骤**
-
-1. Get a free API Key at [https://example.com](https://example.com)
-2. Clone the repo
-
-```sh
-git clone https://github.com/shaojintian/Best_README_template.git
+### 框架原理
+- 框架入口：com.zyf.strategy.Main，通过给String[] args赋值，分别为策略包名和配置名，用于指定策略和策略使用的配置文件。
 ```
+public class Main {
+    public static void main(String[] args) throws ClassNotFoundException {
+        EasyQuantyApplication.run(Class.forName(args[0]), args[1]);
+    }
+}
+```
+- 框架启动原理借鉴Spring的启动流程，包含功能：
+读取配置文件
+```
+// 预处理
+this.prepareRefresh();
+```
+通过反射实例化策略，并将配置信息加载到策略实例中
+```
+// 将配置信息加载到策略实例
+this.invokeProcessors();
+```
+通过反射实例化策略，并将配置信息加载到策略实例中
+```
+// 将配置信息加载到策略实例
+this.invokeProcessors();
+```
+处理自定义注解
+```
+// 处理注解
+this.handleAnnotation();
+```
+通过IOC容器调用策略函数
+```
+// 初始化策略
+this.prepareStrategy();
+```
+启动策略
+```
+// 启动定时任务
+this.startUpScheduler();
+```
+
+### 配置文件说明
+```
+{
+  "configs" : [
+    {
+	  // 策略实例id
+      "id" : "1",
+	  // 目标交易所名
+      "exchangeName" : "deribit",
+	  // 目标币对（合约）
+      "symbol" : "BTC-PERPETUAL",
+	  // 行情接口实例
+      "mdE" : { "exchangeName" : "deribit", "securitiesType" : "future" },
+	  // 私有接口实例
+      "tradeE" : { "exchangeName" : "deribit","securitiesType" : "future", "accessKey" : "accessKey/12312", "secretKey" : "secretKey" },
+      // 自定义行情接口实例
+	  "huobiproE" : { "exchangeName" : "huobipro" }
+    }
+  ]
+}
+```
+
+### 模块说明 
+- baseservice：业务公共模块
+- common：通用公共模块
+- framework：量化框架模块
+- marketdata：交易所公共接口模块（盘口等）
+- strategy：策略模块
+- trade：交易所私有接口模块（下单等）
+
+### demo使用
+- 启动demo程序命令
+java -jar 包名.jar 策略包名 --config-name:配置名
+- 例子
+java -jar OkexGridStrategy-1.0-jar-with-dependencies.jar com.zyf.strategy.Strategy --config-name:grid.json
+- 程序会输出deribit交易所的BTC-PERPETUAL合约的Detph数据（为什么demo用deribit交易所，因为不需要翻墙）
 
 ### 文件目录说明
 eg:
 
 ```
 filetree 
-├── ARCHITECTURE.md
-├── LICENSE.txt
-├── README.md
-├── /account/
-├── /bbs/
-├── /docs/
-│  ├── /rules/
-│  │  ├── backend.txt
-│  │  └── frontend.txt
-├── manage.py
-├── /oa/
-├── /static/
-├── /templates/
-├── useless.md
-└── /util/
-
+├─.idea
+│  └─inspectionProfiles
+├─baseservice
+│  └─src
+│      ├─main
+│      │  ├─java
+│      │  │  └─com
+│      │  │      └─zyf
+│      │  │          └─baseservice
+│      │  │              ├─baseexchange
+│      │  │              │  ├─future
+│      │  │              │  ├─option
+│      │  │              │  └─stock
+│      │  │              ├─model
+│      │  │              │  └─enums
+│      │  │              └─util
+│      │  │                  ├─deribit
+│      │  │                  ├─huobipro
+│      │  │                  └─okex
+│      │  └─resources
+│      └─test
+│          └─java
+├─common
+│  └─src
+│      ├─main
+│      │  ├─java
+│      │  │  └─com
+│      │  │      └─zyf
+│      │  │          └─common
+│      │  │              ├─crypto
+│      │  │              ├─exceptions
+│      │  │              ├─http
+│      │  │              ├─model
+│      │  │              │  ├─enums
+│      │  │              │  ├─future
+│      │  │              │  └─http
+│      │  │              ├─okhttp
+│      │  │              └─util
+│      │  └─resources
+│      └─test
+│          └─java
+├─framework
+│  └─src
+│      ├─main
+│      │  ├─java
+│      │  │  └─com
+│      │  │      └─zyf
+│      │  │          └─framework
+│      │  │              ├─boot
+│      │  │              ├─scheduling
+│      │  │              │  └─interfaces
+│      │  │              ├─service
+│      │  │              │  └─impl
+│      │  │              └─util
+│      │  └─resources
+│      └─test
+│          └─java
+│              └─com
+│                  └─zyf
+│                      └─framework
+├─logs
+├─marketdata
+│  └─src
+│      ├─main
+│      │  ├─java
+│      │  │  └─com
+│      │  │      └─zyf
+│      │  │          └─marketdata
+│      │  │              ├─factory
+│      │  │              ├─http
+│      │  │              │  ├─future
+│      │  │              │  ├─option
+│      │  │              │  │  └─deribit
+│      │  │              │  └─stock
+│      │  │              └─proxy
+│      │  └─resources
+│      └─test
+│          └─java
+├─strategy
+│  └─src
+│      ├─main
+│      │  ├─java
+│      │  │  └─com
+│      │  │      └─zyf
+│      │  │          └─strategy
+│      │  └─resources
+│      └─test
+│          └─java
+└─trade
+    └─src
+        ├─main
+        │  ├─java
+        │  │  └─com
+        │  │      └─zyf
+        │  │          └─trade
+        │  │              ├─factory
+        │  │              ├─http
+        │  │              │  ├─future
+        │  │              │  └─stock
+        │  │              └─proxy
+        │  └─resources
+        └─test
+            └─java
 ```
-
-
-
-
-
-### 开发的架构 
-
-请阅读[ARCHITECTURE.md](https://github.com/shaojintian/Best_README_template/blob/master/ARCHITECTURE.md) 查阅为该项目的架构。
-
-### 部署
-
-暂无
-
-### 使用到的框架
-
-- [xxxxxxx](https://getbootstrap.com)
-- [xxxxxxx](https://jquery.com)
-- [xxxxxxx](https://laravel.com)
-
-### 贡献者
-
-请阅读**CONTRIBUTING.md** 查阅为该项目做出贡献的开发者。
 
 #### 如何参与开源项目
 
@@ -139,9 +256,9 @@ filetree
 
 ### 作者
 
-xxx@xxxx
+yuanfeng.z
 
-知乎:xxxx  &ensp; qq:xxxxxx    
+邮箱:sourcez@foxmail.com &ensp; qq:1004283115    
 
  *您也可以在贡献者名单中参看所有参与该项目的开发者。*
 
@@ -162,17 +279,15 @@ xxx@xxxx
 <!-- links -->
 [your-project-path]:shaojintian/Best_README_template
 [contributors-shield]: https://img.shields.io/github/contributors/shaojintian/Best_README_template.svg?style=flat-square
-[contributors-url]: https://github.com/shaojintian/Best_README_template/graphs/contributors
+[contributors-url]: https://github.com/nashse/easy-quant/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/shaojintian/Best_README_template.svg?style=flat-square
-[forks-url]: https://github.com/shaojintian/Best_README_template/network/members
+[forks-url]: https://github.com/nashse/easy-quant/network/members
 [stars-shield]: https://img.shields.io/github/stars/shaojintian/Best_README_template.svg?style=flat-square
-[stars-url]: https://github.com/shaojintian/Best_README_template/stargazers
+[stars-url]: https://github.com/nashse/easy-quant/stargazers
 [issues-shield]: https://img.shields.io/github/issues/shaojintian/Best_README_template.svg?style=flat-square
 [issues-url]: https://img.shields.io/github/issues/shaojintian/Best_README_template.svg
 [license-shield]: https://img.shields.io/github/license/shaojintian/Best_README_template.svg?style=flat-square
-[license-url]: https://github.com/shaojintian/Best_README_template/blob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=flat-square&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/shaojintian
+[license-url]: https://github.com/nashse/easy-quant/blob/master/LICENSE.txt
 
 
 
