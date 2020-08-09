@@ -1,17 +1,7 @@
-
-
 # easy-quant
 
 easy-quant是一个轻量级数字货币量化框架，目的是简化开发人员开发策略的成本，使开发人员专注于策略逻辑开发。
 为什么不引用Spring框架？因为Spring引入了很多不需要的功能和代码，会导致jar包变大；在开发调试阶段，需要经常在ide上重启服务，Spring的启动流程会比较慢，导致浪费调试时间。
-
-<!-- PROJECT SHIELDS -->
-
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
 
 <!-- PROJECT LOGO -->
 <br />
@@ -276,18 +266,7 @@ yuanfeng.z
 - [Animate.css](https://daneden.github.io/animate.css)
 - [xxxxxxxxxxxxxx](https://connoratherton.com/loaders)
 
-<!-- links -->
-[your-project-path]:shaojintian/Best_README_template
-[contributors-shield]: https://img.shields.io/github/contributors/shaojintian/Best_README_template.svg?style=flat-square
-[contributors-url]: https://github.com/nashse/easy-quant/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/shaojintian/Best_README_template.svg?style=flat-square
-[forks-url]: https://github.com/nashse/easy-quant/network/members
-[stars-shield]: https://img.shields.io/github/stars/shaojintian/Best_README_template.svg?style=flat-square
-[stars-url]: https://github.com/nashse/easy-quant/stargazers
-[issues-shield]: https://img.shields.io/github/issues/shaojintian/Best_README_template.svg?style=flat-square
-[issues-url]: https://img.shields.io/github/issues/shaojintian/Best_README_template.svg
-[license-shield]: https://img.shields.io/github/license/shaojintian/Best_README_template.svg?style=flat-square
-[license-url]: https://github.com/nashse/easy-quant/blob/master/LICENSE.txt
+
 
 
 
